@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orð dagsins</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .word {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .explanation {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Orð dagsins</h1>
+        <div class="word" id="word"></div>
+        <div class="explanation" id="explanation"></div>
+        <button onclick="getNewWord()">Nýtt orð</button>
+    </div>
+
+    <script>
+        const words = [
+            {
+                word: "gleðilegur",
+                explanation: "Lýsingarorð sem þýðir að vera fullur af gleði, kátur og bjartsýnn."
+            },
+            {
+                word: "þrautseigja",
+                explanation: "Nafnorð sem lýsir eiginleikanum að halda áfram þrátt fyrir erfiðleika, ákveðni og þolgæði."
+            },
+            {
+                word: "vorsól",
+                explanation: "Sólin á vorin, oft notuð í yfirfærðri merkingu um eitthvað sem vekur von og gleði."
+            },
+            {
+                word: "gluggaveður",
+                explanation: "Veður sem lítur fallegt út í gegnum gluggann en er í raun óþægilegt að vera úti í."
+            },
+            {
+                word: "notalegur",
+                explanation: "Lýsingarorð sem þýðir þægilegur, ánægjulegur eða skemmtilegur."
+            },
+            {
+                word: "þoka",
+                explanation: "Þykkur mistur sem takmarkar sýn, oft notað líka í yfirfærðri merkingu um óvissu."
+            },
+            {
+                word: "hugmynd",
+                explanation: "Tilhugsun, hugskot eða áætlun um eitthvað."
+            },
+            {
+                word: "ljúfur",
+                explanation: "Lýsingarorð sem þýðir ánægjulegur, skemmtilegur eða sætur."
+            },
+            {
+                word: "náttúra",
+                explanation: "Náttúrulegt umhverfi, lífríki jarðar og öll náttúruleg fyrirbæri."
+            },
+            {
+                word: "ævintýri",
+                explanation: "Spennandi upplifun eða óvenjuleg reynsla, oft með óvissum afleiðingum."
+            },
+            {
+                word: "hjartanlega",
+                explanation: "Atviksorð sem þýðir af hjartans lyst, með einlægni og hlýju."
+            },
+            {
+                word: "kósý",
+                explanation: "Lýsingarorð sem þýðir notalegur, hlýlegur og þægilegur."
+            },
+            {
+                word: "skemmtilegur",
+                explanation: "Lýsingarorð sem þýðir fróðlegur, skrýtinn eða ánægjulegur."
+            },
+            {
+                word: "eldhús",
+                explanation: "Herbergi í húsi þar sem matur er tilbúinn og eldaður."
+            },
+            {
+                word: "bókmenntir",
+                explanation: "Listgrein sem notar tungumál á skapandi hátt, eins og skáldskapur og sögur."
+            }
+        ];
+
+        let currentWordIndex = -1;
+
+        function getNewWord() {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * words.length);
+            } while (newIndex === currentWordIndex && words.length > 1);
+
+            currentWordIndex = newIndex;
+            const selectedWord = words[currentWordIndex];
+
+            document.getElementById('word').textContent = selectedWord.word;
+            document.getElementById('explanation').textContent = selectedWord.explanation;
+        }
+
+        // Show a random word when page loads
+        getNewWord();
+    </script>
+</body>
+</html>
